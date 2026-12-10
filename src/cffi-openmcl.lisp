@@ -199,16 +199,17 @@ WITH-POINTER-TO-VECTOR-DATA."
         collect (convert-foreign-type type)
         if arg collect arg))
 
-(defun convert-external-name (name)
-  "Add an underscore to NAME if necessary for the ABI."
-  #+darwin (concatenate 'string "_" name)
-  #-darwin name)
+;;; Foreign names go to CCL as C names, on Darwin too.  CCL looks them
+;;; up with dlsym(), which takes the C name, and retries without a
+;;; leading underscore only when that fails.  A "_" prefix would make
+;;; "foo" resolve to a C function named _foo when a library exports
+;;; both.
 
 (defmacro %foreign-funcall (function-name args &key library convention)
   "Perform a foreign function call, document it more later."
   (declare (ignore library convention))
   `(external-call
-    ,(convert-external-name function-name)
+    ,function-name
     ,@(convert-foreign-funcall-types args)))
 
 (defmacro %foreign-funcall-pointer (ptr args &key convention)
@@ -272,4 +273,4 @@ WITH-POINTER-TO-VECTOR-DATA."
 (defun %foreign-symbol-pointer (name library)
   "Returns a pointer to a foreign symbol NAME."
   (declare (ignore library))
-  (foreign-symbol-address (convert-external-name name)))
+  (foreign-symbol-address name))
