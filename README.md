@@ -1,3 +1,14 @@
+> **egao1980 fork, kept only for cl-stack.** The stack's `cffi` package
+> (cl-stack-systems `imports/cffi`, `imports/cffi-grovel`) is built from
+> branch `stack/master-ccl-darwin-2026-12-10` = `ccl-darwin-c-names`
+> (`2a81abf`): cffi/cffi master plus one CCL/Darwin C-name fix, offered
+> upstream as cffi/cffi#444 (issue cffi/cffi#443).
+>
+> When cffi/cffi#444 is merged: point the imports at the upstream commit,
+> publish, bump the cl-stack pins, then archive this fork. Branch
+> `ccl-darwin-c-names` must stay until then (it is the head of #444).
+> Tracking: egao1980/cl-stack-systems#129.
+
 [![Build Status](https://travis-ci.org/cffi/cffi.svg?branch=master)](https://travis-ci.org/cffi/cffi)
 
 # What
